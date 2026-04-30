@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Accueil — MediCollect{% endblock %}
+{% block content %}
+
+<div style="text-align:center; padding:2.5rem 0 1.5rem;">
+  <h1 style="font-size:2rem; color:#1a365d; margin-bottom:.5rem;">
+     Bienvenue sur <span style="color:#3182ce;">MediCollect</span>
+  </h1>
+  <p style="color:#718096; font-size:1rem;">
+    Système de collecte et gestion de données médicales — Cabinet Dr. RALPH
+  </p>
+</div>
+
+<!-- Statistiques rapides -->
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-bottom:2rem;">
+  <div class="card" style="text-align:center; border-top:4px solid #3182ce;">
+    <div style="font-size:2.2rem; font-weight:700; color:#3182ce;">{{ total_patients }}</div>
+    <div style="color:#718096; font-size:.9rem; margin-top:.3rem;"> Patients enregistrés</div>
+  </div>
+  <div class="card" style="text-align:center; border-top:4px solid #38a169;">
+    <div style="font-size:2.2rem; font-weight:700; color:#38a169;">{{ total_api }}</div>
+    <div style="color:#718096; font-size:.9rem; margin-top:.3rem;"> Collectes API</div>
+  </div>
+  <div class="card" style="text-align:center; border-top:4px solid #805ad5;">
+    <div style="font-size:2.2rem; font-weight:700; color:#805ad5;">2</div>
+    <div style="color:#718096; font-size:.9rem; margin-top:.3rem;"> Sources de données</div>
+  </div>
+</div>
+
+<!-- Actions rapides -->
+<div class="card">
+  <h2> Actions rapides</h2>
+  <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+    <a href="/formulaire" class="btn btn-primary">Nouveau patient</a>
+    <a href="/patients" class="btn btn-info"> Voir tous les patients</a>
+    <a href="/dashboard" class="btn btn-success">Tableau de bord</a>
+  </div>
+</div>
+
+<!-- Derniers patients -->
+{% if derniers_patients %}
+<div class="card">
+  <h2> Dernières consultations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Patient</th><th>Âge</th><th>Sexe</th>
+        <th>Médecin</th><th>Date</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in derniers_patients %}
+      <tr>
+        <td><strong>{{ p.prenom }} {{ p.nom }}</strong></td>
+        <td>{{ p.age }} ans</td>
+        <td>
+          <span class="badge {{ 'badge-blue' if p.sexe == 'M' else 'badge-red' }}">
+            {{ 'Homme' if p.sexe == 'M' else 'Femme' }}
+          </span>
+        </td>
+        <td>{{ p.medecin or '—' }}</td>
+        <td>{{ p.date_consultation.strftime('%d/%m/%Y %H:%M') }}</td>
+        <td><a href="/patient/{{ p.id }}" class="btn btn-info" style="padding:.3rem .8rem; font-size:.8rem;">Voir</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

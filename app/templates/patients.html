@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Patients — MediCollect{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2> Liste des patients ({{ patients|length }})</h2>
+
+  <!-- Barre de recherche -->
+  <form method="GET" style="display:flex; gap:.8rem; margin-bottom:1.2rem;">
+    <input type="text" name="q" value="{{ recherche }}" placeholder="Rechercher par nom ou prénom..."
+      style="flex:1; padding:.6rem 1rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+      onfocus="this.style.borderColor='#3182ce'"
+      onblur="this.style.borderColor='#e2e8f0'">
+    <button type="submit" class="btn btn-primary"> Rechercher</button>
+    {% if recherche %}
+      <a href="/patients" class="btn" style="background:#e2e8f0; color:#4a5568;">✕ Effacer</a>
+    {% endif %}
+  </form>
+
+  {% if patients %}
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Nom complet</th><th>Âge</th><th>Sexe</th>
+        <th>Groupe sg.</th><th>IMC</th><th>Médecin</th><th>Date</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in patients %}
+      <tr>
+        <td style="color:#a0aec0;">{{ p.id }}</td>
+        <td><strong>{{ p.prenom }} {{ p.nom }}</strong></td>
+        <td>{{ p.age }} ans</td>
+        <td>
+          <span class="badge {{ 'badge-blue' if p.sexe == 'M' else 'badge-red' }}">
+            {{ 'H' if p.sexe == 'M' else 'F' }}
+          </span>
+        </td>
+        <td>
+          {% if p.groupe_sanguin %}
+            <span class="badge badge-orange">{{ p.groupe_sanguin }}</span>
+          {% else %} — {% endif %}
+        </td>
+        <td>
+          {% if p.imc() %}
+            <span class="badge {{ 'badge-green' if 18.5 <= p.imc() <= 24.9 else 'badge-red' }}">
+              {{ p.imc() }}
+            </span>
+          {% else %} — {% endif %}
+        </td>
+        <td>{{ p.medecin or '—' }}</td>
+        <td style="font-size:.8rem; color:#718096;">{{ p.date_consultation.strftime('%d/%m/%Y') }}</td>
+        <td style="display:flex; gap:.4rem;">
+          <a href="/patient/{{ p.id }}" class="btn btn-info" style="padding:.3rem .7rem; font-size:.8rem;">👁</a>
+          <form method="POST" action="/patient/{{ p.id }}/supprimer"
+                onsubmit="return confirm('Supprimer ce patient ?')">
+            <button type="submit" class="btn btn-danger" style="padding:.3rem .7rem; font-size:.8rem;">🗑</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="text-align:center; color:#a0aec0; padding:2rem;">
+    Aucun patient trouvé. <a href="/formulaire">Ajouter le premier patient →</a>
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

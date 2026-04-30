@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard — MediCollect{% endblock %}
+{% block content %}
+
+<!-- Statistiques patients -->
+<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:1.5rem;">
+  <div class="card" style="text-align:center; border-top:4px solid #3182ce;">
+    <div style="font-size:1.9rem; font-weight:700; color:#3182ce;">{{ total }}</div>
+    <div style="color:#718096; font-size:.85rem;">Total patients</div>
+  </div>
+  <div class="card" style="text-align:center; border-top:4px solid #4299e1;">
+    <div style="font-size:1.9rem; font-weight:700; color:#4299e1;">{{ hommes }}</div>
+    <div style="color:#718096; font-size:.85rem;">Hommes</div>
+  </div>
+  <div class="card" style="text-align:center; border-top:4px solid #ed64a6;">
+    <div style="font-size:1.9rem; font-weight:700; color:#ed64a6;">{{ femmes }}</div>
+    <div style="color:#718096; font-size:.85rem;">Femmes</div>
+  </div>
+  <div class="card" style="text-align:center; border-top:4px solid #38a169;">
+    <div style="font-size:1.9rem; font-weight:700; color:#38a169;">{{ age_moy }}</div>
+    <div style="color:#718096; font-size:.85rem;">Âge moyen</div>
+  </div>
+</div>
+
+<!-- Collecte API -->
+<div class="card">
+  <h2> Collecte de données épidémiologiques (API)</h2>
+  <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem;">
+
+    <form method="POST" action="/api/collecter-mondial">
+      <button type="submit" class="btn btn-primary">
+        Collecter données mondiales
+      </button>
+    </form>
+
+    <form method="POST" action="/api/collecter-pays" style="display:flex; gap:.6rem;">
+      <select name="pays"
+        style="padding:.55rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px;
+               font-size:.88rem; background:#fff;">
+        <option value="cameroon">Cameroun</option>
+        <option value="france">France</option>
+        <option value="usa">USA</option>
+        <option value="nigeria">Nigeria</option>
+        <option value="china">Chine</option>
+        <option value="india">Inde</option>
+        <option value="brazil">Brésil</option>
+        <option value="germany">Allemagne</option>
+      </select>
+      <button type="submit" class="btn btn-success"> Collecter par pays</button>
+    </form>
+  </div>
+
+  {% if donnees_api %}
+  <table>
+    <thead>
+      <tr>
+        <th>Pays</th><th>Cas totaux</th><th>Décès</th>
+        <th>Guéris</th><th>Actifs</th><th>Taux mortalité</th><th>Date collecte</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in donnees_api[:10] %}
+      <tr>
+        <td><strong>{{ d.pays }}</strong></td>
+        <td>{{ '{:,}'.format(d.cas_total or 0).replace(',', ' ') }}</td>
+        <td style="color:#e53e3e;">{{ '{:,}'.format(d.deces_total or 0).replace(',', ' ') }}</td>
+        <td style="color:#38a169;">{{ '{:,}'.format(d.gueris_total or 0).replace(',', ' ') }}</td>
+        <td style="color:#d69e2e;">{{ '{:,}'.format(d.cas_actifs or 0).replace(',', ' ') }}</td>
+        <td>
+          <span class="badge {{ 'badge-green' if d.taux_mortalite() < 2 else 'badge-red' }}">
+            {{ d.taux_mortalite() }}%
+          </span>
+        </td>
+        <td style="font-size:.8rem; color:#718096;">{{ d.date_collecte.strftime('%d/%m/%Y %H:%M') }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="color:#a0aec0; text-align:center; padding:1rem;">
+    Aucune donnée collectée. Cliquez sur un bouton ci-dessus pour commencer.
+  </p>
+  {% endif %}
+</div>
+
+<!-- Répartition groupes sanguins -->
+{% if groupes %}
+<div class="card">
+  <h2> Répartition groupes sanguins</h2>
+  <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+    {% for groupe, nb in groupes.items() %}
+    <div style="text-align:center; padding:.8rem 1.5rem; background:#fff5f5;
+                border-radius:10px; border:1px solid #fed7d7;">
+      <div style="font-size:1.5rem; font-weight:700; color:#c53030;">{{ groupe }}</div>
+      <div style="font-size:.85rem; color:#718096;">{{ nb }} patient{{ 's' if nb > 1 }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+{% block title %}Nouveau patient — MediCollect{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2> Enregistrer un nouveau patient</h2>
+
+  <form method="POST" action="/formulaire">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.2rem;">
+
+      <!-- Colonne gauche : informations personnelles -->
+      <div>
+        <h3 style="color:#3182ce; margin-bottom:1rem; font-size:.95rem;">Informations personnelles</h3>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">
+            Nom *
+          </label>
+          <input type="text" name="nom" required placeholder="Ex: MBARGA"
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0;
+                   border-radius:7px; font-size:.9rem; outline:none;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'">
+        </div>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">
+            Prénom *
+          </label>
+          <input type="text" name="prenom" required placeholder="Ex: Jean"
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0;
+                   border-radius:7px; font-size:.9rem;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'">
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-bottom:.9rem;">
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Âge *</label>
+            <input type="number" name="age" required min="0" max="120" placeholder="Ex: 35"
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+              onfocus="this.style.borderColor='#3182ce'"
+              onblur="this.style.borderColor='#e2e8f0'">
+          </div>
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Sexe *</label>
+            <select name="sexe" required
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem; background:#fff;">
+              <option value="">--</option>
+              <option value="M">Masculin</option>
+              <option value="F">Féminin</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Date de naissance *</label>
+          <input type="date" name="date_naissance" required
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'">
+        </div>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Téléphone *</label>
+          <input type="tel" name="telephone" required placeholder="Ex: 6XXXXXXXX"
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'">
+        </div>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Email</label>
+          <input type="email" name="email" placeholder="patient@email.com"
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'">
+        </div>
+      </div>
+
+      <!-- Colonne droite : données médicales -->
+      <div>
+        <h3 style="color:#38a169; margin-bottom:1rem; font-size:.95rem;"> Données médicales</h3>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-bottom:.9rem;">
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Groupe sanguin</label>
+            <select name="groupe_sanguin"
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem; background:#fff;">
+              <option value="">--</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>AB+</option><option>AB-</option>
+              <option>O+</option><option>O-</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Tension artérielle</label>
+            <input type="text" name="tension" placeholder="Ex: 120/80"
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+              onfocus="this.style.borderColor='#3182ce'"
+              onblur="this.style.borderColor='#e2e8f0'">
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:.8rem; margin-bottom:.9rem;">
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Temp. (°C)</label>
+            <input type="number" name="temperature" step="0.1" min="35" max="42" placeholder="37.0"
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+              onfocus="this.style.borderColor='#3182ce'"
+              onblur="this.style.borderColor='#e2e8f0'">
+          </div>
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Poids (kg)</label>
+            <input type="number" name="poids" step="0.1" min="1" max="300" placeholder="70"
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+              onfocus="this.style.borderColor='#3182ce'"
+              onblur="this.style.borderColor='#e2e8f0'">
+          </div>
+          <div>
+            <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Taille (cm)</label>
+            <input type="number" name="taille" step="0.1" min="50" max="250" placeholder="170"
+              style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+              onfocus="this.style.borderColor='#3182ce'"
+              onblur="this.style.borderColor='#e2e8f0'">
+          </div>
+        </div>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Symptômes</label>
+          <textarea name="symptomes" rows="3" placeholder="Décrire les symptômes du patient..."
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px;
+                   font-size:.9rem; resize:vertical; font-family:inherit;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'"></textarea>
+        </div>
+
+        <div style="margin-bottom:.9rem;">
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Diagnostic</label>
+          <textarea name="diagnostic" rows="3" placeholder="Diagnostic du médecin..."
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px;
+                   font-size:.9rem; resize:vertical; font-family:inherit;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'"></textarea>
+        </div>
+
+        <div>
+          <label style="display:block; font-size:.85rem; font-weight:600; color:#4a5568; margin-bottom:.3rem;">Médecin traitant</label>
+          <input type="text" name="medecin" placeholder="Dr. Nom Prénom"
+            style="width:100%; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:7px; font-size:.9rem;"
+            onfocus="this.style.borderColor='#3182ce'"
+            onblur="this.style.borderColor='#e2e8f0'">
+        </div>
+      </div>
+    </div>
+
+    <!-- Bouton envoi -->
+    <div style="margin-top:1.5rem; text-align:center;">
+      <button type="submit" class="btn btn-success" style="padding:.8rem 2.5rem; font-size:1rem;">
+        Enregistrer le patient
+      </button>
+      <a href="/" class="btn" style="margin-left:1rem; background:#e2e8f0; color:#4a5568; padding:.8rem 2rem;">
+        Annuler
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient.prenom }} {{ patient.nom }} — MediCollect{% endblock %}
+{% block content %}
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+
+  <div class="card">
+    <h2>Informations personnelles</h2>
+    <table>
+      <tr><td><strong>Nom complet</strong></td><td>{{ patient.prenom }} {{ patient.nom }}</td></tr>
+      <tr><td><strong>Âge</strong></td><td>{{ patient.age }} ans</td></tr>
+      <tr><td><strong>Sexe</strong></td>
+          <td><span class="badge {{ 'badge-blue' if patient.sexe == 'M' else 'badge-red' }}">
+            {{ 'Homme' if patient.sexe == 'M' else 'Femme' }}</span></td></tr>
+      <tr><td><strong>Date de naissance</strong></td><td>{{ patient.date_naissance }}</td></tr>
+      <tr><td><strong>Téléphone</strong></td><td>{{ patient.telephone }}</td></tr>
+      <tr><td><strong>Email</strong></td><td>{{ patient.email or '—' }}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2> Données médicales</h2>
+    <table>
+      <tr><td><strong>Groupe sanguin</strong></td>
+          <td>{% if patient.groupe_sanguin %}
+            <span class="badge badge-orange">{{ patient.groupe_sanguin }}</span>
+          {% else %}—{% endif %}</td></tr>
+      <tr><td><strong>Tension</strong></td><td>{{ patient.tension or '—' }}</td></tr>
+      <tr><td><strong>Température</strong></td>
+          <td>{% if patient.temperature %}{{ patient.temperature }}°C{% else %}—{% endif %}</td></tr>
+      <tr><td><strong>Poids</strong></td>
+          <td>{% if patient.poids %}{{ patient.poids }} kg{% else %}—{% endif %}</td></tr>
+      <tr><td><strong>Taille</strong></td>
+          <td>{% if patient.taille %}{{ patient.taille }} cm{% else %}—{% endif %}</td></tr>
+      <tr><td><strong>IMC</strong></td>
+          <td>{% if patient.imc() %}
+            <span class="badge {{ 'badge-green' if 18.5 <= patient.imc() <= 24.9 else 'badge-red' }}">
+              {{ patient.imc() }} kg/m²</span>
+          {% else %}—{% endif %}</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2> Consultation</h2>
+    <p><strong>Médecin :</strong> {{ patient.medecin or '—' }}</p>
+    <p style="margin-top:.8rem;"><strong>Date :</strong> {{ patient.date_consultation.strftime('%d/%m/%Y à %H:%M') }}</p>
+    <p style="margin-top:.8rem;"><strong>Symptômes :</strong></p>
+    <p style="color:#4a5568; margin-top:.3rem;">{{ patient.symptomes or 'Non renseignés' }}</p>
+  </div>
+
+  <div class="card">
+    <h2> Diagnostic</h2>
+    <p style="color:#4a5568; line-height:1.6;">{{ patient.diagnostic or 'Non renseigné' }}</p>
+  </div>
+</div>
+
+<div style="margin-top:1rem; display:flex; gap:1rem;">
+  <a href="/patients" class="btn btn-primary">← Retour à la liste</a>
+  <form method="POST" action="/patient/{{ patient.id }}/supprimer"
+        onsubmit="return confirm('Supprimer définitivement ce patient ?')">
+    <button type="submit" class="btn btn-danger"> Supprimer ce patient</button>
+  </form>
+</div>
+{% endblock %}

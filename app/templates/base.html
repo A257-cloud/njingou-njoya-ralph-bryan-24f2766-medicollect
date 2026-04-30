@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MediCollect{% endblock %}</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background:#f0f4f8; color:#1a202c; }
+
+    nav {
+      background: linear-gradient(135deg, #1a365d, #2b6cb0);
+      padding: 0 2rem;
+      display: flex; align-items:center; justify-content:space-between;
+      height: 64px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .nav-brand { color:#fff; font-size:1.4rem; font-weight:700; text-decoration:none; }
+    .nav-brand span { color:#90cdf4; }
+    nav ul { list-style:none; display:flex; gap:0.5rem; }
+    nav ul a {
+      color:#bee3f8; text-decoration:none; padding:0.5rem 1rem;
+      border-radius:6px; font-size:0.9rem; transition:all .2s;
+    }
+    nav ul a:hover, nav ul a.active { background:rgba(255,255,255,0.15); color:#fff; }
+
+    .container { max-width:1100px; margin:2rem auto; padding:0 1.5rem; }
+
+    .alert {
+      padding:.9rem 1.2rem; border-radius:8px; margin-bottom:1rem;
+      font-size:.9rem; font-weight:500;
+    }
+    .alert-success { background:#c6f6d5; color:#276749; border-left:4px solid #38a169; }
+    .alert-danger  { background:#fed7d7; color:#9b2c2c; border-left:4px solid #e53e3e; }
+    .alert-info    { background:#bee3f8; color:#2c5282; border-left:4px solid #3182ce; }
+
+    .card {
+      background:#fff; border-radius:12px; padding:1.5rem;
+      box-shadow:0 1px 4px rgba(0,0,0,0.08); margin-bottom:1.5rem;
+    }
+    .card h2 { font-size:1.1rem; color:#2d3748; margin-bottom:1rem;
+               padding-bottom:.6rem; border-bottom:2px solid #ebf4ff; }
+
+    .btn {
+      display:inline-block; padding:.55rem 1.2rem; border-radius:7px;
+      border:none; cursor:pointer; font-size:.88rem; font-weight:600;
+      text-decoration:none; transition:all .2s;
+    }
+    .btn-primary { background:#3182ce; color:#fff; }
+    .btn-primary:hover { background:#2b6cb0; }
+    .btn-success { background:#38a169; color:#fff; }
+    .btn-success:hover { background:#2f855a; }
+    .btn-danger  { background:#e53e3e; color:#fff; }
+    .btn-danger:hover  { background:#c53030; }
+    .btn-info    { background:#0bc5ea; color:#fff; }
+    .btn-info:hover    { background:#00b5d8; }
+
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th { background:#ebf4ff; color:#2b6cb0; padding:.75rem 1rem;
+         text-align:left; font-weight:600; }
+    td { padding:.75rem 1rem; border-bottom:1px solid #e2e8f0; }
+    tr:hover td { background:#f7fafc; }
+
+    .badge {
+      display:inline-block; padding:.2rem .6rem; border-radius:20px;
+      font-size:.75rem; font-weight:600;
+    }
+    .badge-blue   { background:#ebf8ff; color:#2b6cb0; }
+    .badge-green  { background:#f0fff4; color:#276749; }
+    .badge-red    { background:#fff5f5; color:#9b2c2c; }
+    .badge-orange { background:#fffaf0; color:#c05621; }
+
+    footer {
+      text-align:center; padding:2rem; color:#718096;
+      font-size:.8rem; border-top:1px solid #e2e8f0; margin-top:3rem;
+    }
+  </style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/"><span>Medi</span>Collect</a>
+  <ul>
+    <li><a href="/"> Accueil</a></li>
+    <li><a href="/formulaire"> Nouveau patient</a></li>
+    <li><a href="/patients"> Patients</a></li>
+    <li><a href="/dashboard"> Dashboard</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<footer> TP INF 232 | Application de collecte de données médicales</footer>
+</body>
+</html>
